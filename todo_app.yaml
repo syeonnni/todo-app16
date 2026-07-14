@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app16
+  labels:
+    app: todo-app16
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: todo-app16
+  template:
+    metadata:
+      labels:
+        app: todo-app16
+    spec:
+      imagePullSecrets:
+      - name: ecr-secret
+      containers:
+      - name: todo-app16
+        image: 121531024010.dkr.ecr.ap-northeast-2.amazonaws.com/todo-app16:latest
+        ports:
+        - containerPort: 5000
